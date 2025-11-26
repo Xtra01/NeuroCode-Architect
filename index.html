@@ -27,11 +27,16 @@
             animation: {
               'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
               'slide-up': 'slideUp 0.3s ease-out forwards',
+              'scan': 'scan 2s linear infinite',
             },
             keyframes: {
               slideUp: {
                 '0%': { transform: 'translateY(10px)', opacity: '0' },
                 '100%': { transform: 'translateY(0)', opacity: '1' },
+              },
+              scan: {
+                '0%': { backgroundPosition: '0% 0%' },
+                '100%': { backgroundPosition: '100% 100%' },
               }
             }
           }
@@ -59,9 +64,50 @@
         background: #45A29E; 
       }
       .glass-panel {
-        background: rgba(31, 40, 51, 0.6);
+        background: rgba(31, 40, 51, 0.7);
         backdrop-filter: blur(12px);
         border: 1px solid rgba(102, 252, 241, 0.1);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      }
+      
+      /* DIAGNOSTIC HUD STYLING */
+      /* Targets markdown content for the 'Report' section */
+      .prose blockquote {
+        border-left: 3px solid #66FCF1;
+        background: rgba(102, 252, 241, 0.05);
+        padding: 0.75rem 1rem;
+        margin: 1rem 0;
+        border-radius: 0 8px 8px 0;
+        color: #C5C6C7;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.9em;
+      }
+      .prose blockquote p {
+        margin: 0;
+      }
+      /* Custom List Markers for Audit Checklist */
+      .prose ul {
+        list-style: none;
+        padding-left: 0;
+      }
+      .prose ul > li {
+        position: relative;
+        padding-left: 1.5rem;
+        margin-bottom: 0.5rem;
+      }
+      .prose ul > li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: #66FCF1;
+        font-weight: bold;
+      }
+      
+      /* Iframe Sandbox styling */
+      .preview-viewport {
+        transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        margin: 0 auto;
+        box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.5);
       }
     </style>
   <script type="importmap">

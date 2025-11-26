@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Code2, Cpu, FileJson, Layers, Settings, Zap } from 'lucide-react';
+import { Box, Code2, Cpu, FileJson, Layers, Settings, Zap, Trash2 } from 'lucide-react';
 import { ModelTier } from '../types';
 import { MODEL_CONFIGS } from '../constants';
 
@@ -7,13 +7,14 @@ interface SidebarProps {
   currentModel: ModelTier;
   setModel: (model: ModelTier) => void;
   isOpen: boolean;
+  onClearHistory: () => void;
 }
 
-export const Sidebar: React.FC<SidebarProps> = ({ currentModel, setModel, isOpen }) => {
+export const Sidebar: React.FC<SidebarProps> = ({ currentModel, setModel, isOpen, onClearHistory }) => {
   return (
     <aside className={`
-      fixed inset-y-0 left-0 z-40 w-72 transform transition-transform duration-300 ease-in-out
-      bg-[#0B0C10] border-r border-gray-800 flex flex-col
+      fixed inset-y-0 left-0 z-40 w-72 max-w-[85vw] transform transition-transform duration-300 ease-in-out
+      bg-[#0B0C10] border-r border-gray-800 flex flex-col shadow-2xl md:shadow-none
       ${isOpen ? 'translate-x-0' : '-translate-x-full'}
       md:relative md:translate-x-0
     `}>
@@ -22,7 +23,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentModel, setModel, isOpen
             <Cpu size={28} />
             <h1 className="text-xl font-bold tracking-tight">NeuroCode</h1>
         </div>
-        <p className="text-xs text-gray-500 mt-1">v2.0.5 • Architect Edition</p>
+        <p className="text-xs text-gray-500 mt-1">v8.0.0 • Holographic Engine</p>
       </div>
 
       <div className="p-4 flex-1 overflow-y-auto">
@@ -76,15 +77,19 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentModel, setModel, isOpen
                         {file}
                     </div>
                 ))}
-                <div className="mt-2 p-3 border border-dashed border-gray-700 rounded-lg text-xs text-center text-gray-500 hover:border-gray-500 hover:text-gray-300 cursor-pointer transition-all">
-                    + Add Context Source
-                </div>
             </div>
         </div>
 
       </div>
 
-      <div className="p-4 border-t border-gray-800">
+      <div className="p-4 border-t border-gray-800 space-y-2">
+        <button 
+            onClick={onClearHistory}
+            className="flex items-center gap-3 w-full p-2 text-sm text-red-400 hover:text-red-300 hover:bg-red-500/10 rounded-lg transition-colors"
+        >
+            <Trash2 size={18} />
+            <span>Clear Memory</span>
+        </button>
         <button className="flex items-center gap-3 w-full p-2 text-sm text-gray-400 hover:text-white transition-colors">
             <Settings size={18} />
             <span>Global Settings</span>
